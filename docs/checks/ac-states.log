@@ -1,0 +1,31 @@
+AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜手册章节数（一级 ‘’## ‘’ 标题）｜5｜5｜docs/commission-rules-handbook.md
+AC1｜口径小节 1.1-1.9 齐全｜9｜9｜docs/commission-rules-handbook.md
+AC1｜计算样例数｜6｜6｜docs/commission-rules-handbook.md
+AC1｜样例逐步计算行数（>6 步的表格行）｜>=48｜62｜docs/commission-rules-handbook.md
+AC1｜PDF 页数（pypdf 读回）｜>=6｜7｜docs/commission-rules-handbook.pdf
+AC1｜PDF 字节数｜>0｜103852｜docs/commission-rules-handbook.pdf
+AC1｜样例 N01 试算截图｜PNG 可解析｜1640x1400 147502 B｜docs/checks/shots/N01.png
+AC2｜N01 应发（手册 vs 试算器）｜500000｜一致｜docs/checks/shots/N01.png; docs/checks/samples.json
+AC1｜样例 N02 试算截图｜PNG 可解析｜1640x1400 160664 B｜docs/checks/shots/N02.png
+AC2｜N02 应发（手册 vs 试算器）｜707000｜一致｜docs/checks/shots/N02.png; docs/checks/samples.json
+AC1｜样例 N03 试算截图｜PNG 可解析｜1640x1400 155260 B｜docs/checks/shots/N03.png
+AC2｜N03 应发（手册 vs 试算器）｜630000｜一致｜docs/checks/shots/N03.png; docs/checks/samples.json
+AC1｜样例 N04 试算截图｜PNG 可解析｜1640x1400 159377 B｜docs/checks/shots/N04.png
+AC2｜N04 应发（手册 vs 试算器）｜1500000｜一致｜docs/checks/shots/N04.png; docs/checks/samples.json
+AC1｜样例 N05 试算截图｜PNG 可解析｜1640x1400 144070 B｜docs/checks/shots/N05.png
+AC2｜N05 应发（手册 vs 试算器）｜200000｜一致｜docs/checks/shots/N05.png; docs/checks/samples.json
+AC1｜样例 N06 试算截图｜PNG 可解析｜1640x1400 161621 B｜docs/checks/shots/N06.png
+AC2｜N06 应发（手册 vs 试算器）｜600000｜一致｜docs/checks/shots/N06.png; docs/checks/samples.json
+AC2｜接口与 CLI 逐样例 JSON 相等｜7/7｜见 compare 日志｜docs/checks/compare-cli-vs-api.log
+AC2｜pytest 用例数｜>=30｜见 pytest.log 末行｜docs/checks/pytest.log
+AC3｜常见问题条数｜>=8｜10｜docs/commission-rules-handbook.md
+AC3｜配置流程数（F1-F6）｜6｜6｜docs/commission-rules-handbook.md
+AC3｜流程截图 flow-F1-draft.png｜PNG 可解析｜1800x1520 177758 B｜docs/checks/shots/flow-F1-draft.png
+AC3｜流程截图 flow-F2-edit.png｜PNG 可解析｜1800x1520 157276 B｜docs/checks/shots/flow-F2-edit.png
+AC3｜流程截图 flow-F3-submit.png｜PNG 可解析｜1800x1520 122522 B｜docs/checks/shots/flow-F3-submit.png
+AC3｜流程截图 flow-F4-approve.png｜PNG 可解析｜1800x1520 133241 B｜docs/checks/shots/flow-F4-approve.png
+AC3｜流程截图 flow-F5-activate.png｜PNG 可解析｜1800x1520 147907 B｜docs/checks/shots/flow-F5-activate.png
+AC3｜流程截图 flow-F6-history.png｜PNG 可解析｜1800x1520 133466 B｜docs/checks/shots/flow-F6-history.png
+rows=28
+[exit code: 0]

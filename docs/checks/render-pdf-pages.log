@@ -1,0 +1,5 @@
+page1 -> docs/checks/shots/handbook-page1.png bytes=401790
+page2 -> docs/checks/shots/handbook-page2.png bytes=478864
+page3 -> docs/checks/shots/handbook-page3.png bytes=221011
+pdf_pages=7
+[exit code: 0]

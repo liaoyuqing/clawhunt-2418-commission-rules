@@ -4,7 +4,7 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1 -Quick   # 只跑试算与一致性比对
+  powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1 -Quick   # 跳过截图，只跑文档重建/试算/比对/单测
 #>
 param([switch]$Quick)
 $ErrorActionPreference = 'Stop'
@@ -17,38 +17,47 @@ Set-Location $root
 
 $summary = @()
 function Run-Step {
-  param([string]$Name, [string]$Log, [string]$Cmd)
-  $out = Invoke-Expression $Cmd 2>&1
+  param([string]$Name, [string]$Log, [string[]]$ArgList, [switch]$Soft)
+  # 先重置退出码：PowerShell 把原生命令的 stderr 包装成 ErrorRecord 时 Try/Catch 仍会执行，不能用 $? 判断
+  $global:LASTEXITCODE = 0
+  $out = & $py @ArgList 2>&1
   $code = $LASTEXITCODE
-  # 原始输出落盘（UTF-8 无 BOM，换行统一为 CRLF），不做任何裁剪
+  # 原始输出落盘（UTF-8 无 BOM，CRLF 换行），末行追加退出码
   $text = ($out | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.ToString() } else { [string]$_ } }) -join "`r`n"
   [System.IO.File]::WriteAllText((Join-Path $checks $Log), $text + "`r`n[exit code: $code]`r`n", (New-Object System.Text.UTF8Encoding($false)))
-  $out | Select-Object -Last 3 | ForEach-Object { Write-Host "    $_" }
+  $out | Select-Object -Last 3 | ForEach-Object { Write-Host "    $_" }   # 只回显末 3 行，完整输出在日志里
   $script:summary += [pscustomobject]@{ Step = $Name; ExitCode = $code; Log = "docs/checks/$Log" }
+  if ($code -ne 0 -and $Soft) { Write-Warning "soft step failed: $Name (exit $code), 见 docs/checks/$Log"; return }
   if ($code -ne 0) { throw "step failed: $Name (exit $code)" }
   Write-Host "[exit $code] $Name -> docs/checks/$Log"
 }
 
 $runAll = -not $Quick
 
-# AC1 文档：Markdown 与 PDF 由同一源 docsrc.py 重建
-if ($runAll) { Run-Step 'AC1 build-docs' 'build-docs.log' "& '$py' tools/build_docs.py" }
+# AC1 文档：Markdown 与 PDF 由同一源 docsrc.py 重建，重建过程本身即验证两者一致
+if ($runAll) { Run-Step 'AC1 build-docs' 'build-docs.log' @('tools/build_docs.py') }
 
 # AC2 试算器实跑：逐步计算 / JSON / 版本 / 接口 / 逐字段比对 / 单测
-Run-Step 'AC2 cli-steps' 'samples-steps.log' "& '$py' -m commission.cli calc --all --steps"
-Run-Step 'AC2 cli-json' 'samples.json' "& '$py' -m commission.cli calc --all --json"
-Run-Step 'AC2 cli-versions' 'versions.log' "& '$py' -m commission.cli versions"
-Run-Step 'AC2 api-preview' 'api-preview.log' "& '$py' tools/api_preview.py"
-Run-Step 'AC2 compare' 'compare-cli-vs-api.log' "& '$py' tools/compare_cli_api.py"
-Run-Step 'AC2 pytest' 'pytest.log' "& '$py' -m pytest -q -p no:cacheprovider"
+Run-Step 'AC2 cli-steps' 'samples-steps.log' @('-m','commission.cli','calc','--all','--steps')
+Run-Step 'AC2 cli-json' 'samples.json' @('-m','commission.cli','calc','--all','--json')
+Run-Step 'AC2 cli-versions' 'versions.log' @('-m','commission.cli','versions')
+Run-Step 'AC2 api-preview' 'api-preview.log' @('tools/api_preview.py')
+Run-Step 'AC2 compare' 'compare-cli-vs-api.log' @('tools/compare_cli_api.py')
+# -p no:asyncio -W ignore：环境里安装的 pytest-asyncio 插件会发弃用告警，不属于本仓库；关闭后输出干净
+Run-Step 'AC2 pytest' 'pytest.log' @('-m','pytest','-q','-p','no:cacheprovider','-p','no:asyncio','-W','ignore','--junitxml=docs/checks/pytest-junit.xml')
 
 if ($runAll) {
-  Run-Step 'AC1 render-samples' 'render-samples.log' "& '$py' tools/render_shots.py"
-  Run-Step 'AC3 render-flows' 'render-flows.log' "& '$py' tools/render_mock_pages.py"
-  Run-Step 'AC-states' 'ac-states.log' "& '$py' tools/dump_ac_states.py"
-  Run-Step 'AC1 pdf-size' 'pdf-size.log' "& '$py' tools/pdf_size.py"
+  Run-Step 'AC1 render-samples' 'render-samples.log' @('tools/render_shots.py')
+  Run-Step 'AC3 render-flows' 'render-flows.log' @('tools/render_mock_pages.py')
+  Run-Step 'AC1 render-pdf-pages' 'render-pdf-pages.log' @('tools/render_pdf_pages.py')
+  Run-Step 'AC-states' 'ac-states.log' @('tools/dump_ac_states.py')
+  Run-Step 'AC1 pdf-size' 'pdf-size.log' @('tools/pdf_size.py')
 }
 
+# 软步骤：匿名可读复核依赖本机到 github.com 的网络，失败只记录不中断；结果看 anon-read.log 的 RESULT 行
+# AC2 匿名复核（软步骤）：依赖本机到 github.com 的网络，失败只记录不中断；每次运行覆盖上一份
+Run-Step 'AC2 anon-read (soft)' 'anon-read.log' @('tools/anon_read.py') -Soft
+
 $summary | Format-Table -AutoSize | Tee-Object -FilePath (Join-Path $checks 'repro-summary.log')
-Write-Host "repro done: $($summary.Count) steps, all exit 0"
+Write-Host "repro done: $($summary.Count) steps, hard steps all exit 0"
 exit 0

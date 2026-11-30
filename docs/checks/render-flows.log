@@ -1,0 +1,7 @@
+F1 新建草稿 /admin/commission/rules/new png=docs/checks/shots/flow-F1-draft.png bytes=177758
+F2 编辑规则行 /admin/commission/rules/{version_no}/edit png=docs/checks/shots/flow-F2-edit.png bytes=157276
+F3 提交审批 /admin/commission/rules/{version_no}/submit png=docs/checks/shots/flow-F3-submit.png bytes=122522
+F4 审批与驳回 /admin/commission/approvals png=docs/checks/shots/flow-F4-approve.png bytes=133241
+F5 生效 /admin/commission/rules png=docs/checks/shots/flow-F5-activate.png bytes=147907
+F6 回看历史版本 /admin/commission/rules/{version_no}/history png=docs/checks/shots/flow-F6-history.png bytes=133466
+[exit code: 0]

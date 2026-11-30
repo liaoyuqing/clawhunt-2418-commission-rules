@@ -1,0 +1,108 @@
+[N01] 全量 JSON 相等=True
+  version_no           CLI=1            API=1            OK
+  base_cents           CLI=20000000     API=20000000     OK
+  tier_fee_cents       CLI=500000       API=500000       OK
+  factor_bp            CLI=10000        API=10000        OK
+  quota_cents          CLI=500000       API=500000       OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=500000       API=500000       OK
+  primary_cents        CLI=500000       API=500000       OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=0            API=0            OK
+  net_cents            CLI=500000       API=500000       OK
+  net_primary_cents    CLI=500000       API=500000       OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=10 API=10 
+[N02] 全量 JSON 相等=True
+  version_no           CLI=2            API=2            OK
+  base_cents           CLI=39700000     API=39700000     OK
+  tier_fee_cents       CLI=707000       API=707000       OK
+  factor_bp            CLI=10000        API=10000        OK
+  quota_cents          CLI=707000       API=707000       OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=707000       API=707000       OK
+  primary_cents        CLI=707000       API=707000       OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=0            API=0            OK
+  net_cents            CLI=707000       API=707000       OK
+  net_primary_cents    CLI=707000       API=707000       OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=11 API=11 
+[N03] 全量 JSON 相等=True
+  version_no           CLI=1            API=1            OK
+  base_cents           CLI=30000000     API=30000000     OK
+  tier_fee_cents       CLI=700000       API=700000       OK
+  factor_bp            CLI=9000         API=9000         OK
+  quota_cents          CLI=630000       API=630000       OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=630000       API=630000       OK
+  primary_cents        CLI=630000       API=630000       OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=0            API=0            OK
+  net_cents            CLI=630000       API=630000       OK
+  net_primary_cents    CLI=630000       API=630000       OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=10 API=10 
+[N04] 全量 JSON 相等=True
+  version_no           CLI=1            API=1            OK
+  base_cents           CLI=120000000    API=120000000    OK
+  tier_fee_cents       CLI=1600000      API=1600000      OK
+  factor_bp            CLI=10000        API=10000        OK
+  quota_cents          CLI=1600000      API=1600000      OK
+  cap_hit              CLI=True         API=True         OK
+  capped_cents         CLI=1500000      API=1500000      OK
+  primary_cents        CLI=1500000      API=1500000      OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=0            API=0            OK
+  net_cents            CLI=1500000      API=1500000      OK
+  net_primary_cents    CLI=1500000      API=1500000      OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=11 API=11 
+[N05] 全量 JSON 相等=True
+  version_no           CLI=2            API=2            OK
+  base_cents           CLI=8000000      API=8000000      OK
+  tier_fee_cents       CLI=200000       API=200000       OK
+  factor_bp            CLI=10000        API=10000        OK
+  quota_cents          CLI=200000       API=200000       OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=200000       API=200000       OK
+  primary_cents        CLI=140000       API=140000       OK
+  coop_cents           CLI=60000        API=60000        OK
+  clawback_cents       CLI=0            API=0            OK
+  net_cents            CLI=200000       API=200000       OK
+  net_primary_cents    CLI=140000       API=140000       OK
+  net_coop_cents       CLI=60000        API=60000        OK
+  逐步计算行数 CLI=9 API=9 
+[N06] 全量 JSON 相等=True
+  version_no           CLI=1            API=1            OK
+  base_cents           CLI=60000000     API=60000000     OK
+  tier_fee_cents       CLI=1000000      API=1000000      OK
+  factor_bp            CLI=10000        API=10000        OK
+  quota_cents          CLI=1000000      API=1000000      OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=1000000      API=1000000      OK
+  primary_cents        CLI=1000000      API=1000000      OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=400000       API=400000       OK
+  net_cents            CLI=600000       API=600000       OK
+  net_primary_cents    CLI=600000       API=600000       OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=11 API=11 
+[N07] 全量 JSON 相等=True
+  version_no           CLI=1            API=1            OK
+  base_cents           CLI=20000000     API=20000000     OK
+  tier_fee_cents       CLI=500000       API=500000       OK
+  factor_bp            CLI=9500         API=9500         OK
+  quota_cents          CLI=475000       API=475000       OK
+  cap_hit              CLI=False        API=False        OK
+  capped_cents         CLI=475000       API=475000       OK
+  primary_cents        CLI=475000       API=475000       OK
+  coop_cents           CLI=0            API=0            OK
+  clawback_cents       CLI=71250        API=71250        OK
+  net_cents            CLI=403750       API=403750       OK
+  net_primary_cents    CLI=403750       API=403750       OK
+  net_coop_cents       CLI=0            API=0            OK
+  逐步计算行数 CLI=10 API=10 
+cases=7 field_diffs=0
+RESULT=PASS
+[exit code: 0]

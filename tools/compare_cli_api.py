@@ -6,8 +6,16 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
+
+
+def load_json_log(path: Path) -> object:
+    """日志文件末尾带一行 [exit code: N]，载入前剥掉，避免 JSON 解析失败。"""
+    text = path.read_text(encoding="utf-8-sig")
+    text = re.sub(r"^\[exit code: \d+\]\s*$", "", text, flags=re.M)
+    return json.loads(text)
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKS = ROOT / "docs" / "checks"
@@ -17,10 +25,10 @@ FIELDS = ["version_no", "base_cents", "tier_fee_cents", "factor_bp", "quota_cent
 
 
 def main() -> int:
-    cli = {r["case_id"]: r for r in json.loads((CHECKS / "samples.json").read_text(encoding="utf-8"))}
+    cli = {r["case_id"]: r for r in load_json_log(CHECKS / "samples.json")}
     diffs = 0
     for cid in sorted(cli):
-        api = json.loads((CHECKS / "api" / f"{cid}.json").read_text(encoding="utf-8"))
+        api = load_json_log(CHECKS / "api" / f"{cid}.json")
         same_case = cli[cid] == api
         print(f"[{cid}] 全量 JSON 相等={same_case}")
         if not same_case:

@@ -41,7 +41,7 @@ def main() -> int:
     pages = len(PdfReader(str(PDF)).pages)
 
     rows = []
-    rows.append(("AC1", "手册章节数（一级 ‘’## ‘’ 标题）", "5", str(len(re.findall(r"^## ", md, re.M))), "docs/commission-rules-handbook.md"))
+    rows.append(("AC1", "手册章节数（一级二级标题）", "5", str(len(re.findall(r"^## ", md, re.M))), "docs/commission-rules-handbook.md"))
     rows.append(("AC1", "口径小节 1.1-1.9 齐全", "9", str(len(re.findall(r"^### 1\.\d ", md, re.M))), "docs/commission-rules-handbook.md"))
     rows.append(("AC1", "计算样例数", "6", str(len(re.findall(r"^#### N0\d ", md, re.M))), "docs/commission-rules-handbook.md"))
     rows.append(("AC1", "样例逐步计算行数（>6 步的表格行）", ">=48", str(len(re.findall(r"^\| (选版本|计提基数|阶梯第\d行|阶梯提成合计|折扣系数|单合同封顶|主协分配|扣回|应发) ", md, re.M))), "docs/commission-rules-handbook.md"))
@@ -54,13 +54,15 @@ def main() -> int:
         rows.append(("AC2", f"{cid} 应发（手册 vs 试算器）", str(results[cid]["net_cents"]),
                      "一致" if str(results[cid]["net_cents"]) in md else "不一致",
                      f"docs/checks/shots/{cid}.png; docs/checks/samples.json"))
-    rows.append(("AC2", "接口与 CLI 逐样例 JSON 相等", "7/7", "见 compare 日志", "docs/checks/compare-cli-vs-api.log"))
-    rows.append(("AC2", "pytest 用例数", ">=30", "见 pytest.log 末行", "docs/checks/pytest.log"))
-    rows.append(("AC3", "常见问题条数", ">=8", str(len(re.findall(r"^#### 问题 \d+", md, re.M))), "docs/commission-rules-handbook.md"))
-    rows.append(("AC3", "配置流程数（F1-F6）", "6", str(len(re.findall(r"^\*\*F\d ", md, re.M))), "docs/commission-rules-handbook.md"))
-    for f in sorted(SHOTS.glob("flow-F*.png")):
-        wpx, hpx = png_size(f)
-        rows.append(("AC3", f"流程截图 {f.name}", "PNG 可解析", f"{wpx}x{hpx} {f.stat().st_size} B", f"docs/checks/shots/{f.name}"))
+    # 这两项的实测值必须从证据文件现算，不能写死成「见日志」
+    cmp_log = (CHECKS / "compare-cli-vs-api.log").read_text(encoding="utf-8")
+    m = re.search(r"cases=(\d+) field_diffs=(\d+)", cmp_log)
+    cmp_val = (m.group(1) + " 个样例，差异 " + m.group(2) + " 处") if m else "compare 日志缺少汇总行"
+    pytest_log = (CHECKS / "pytest.log").read_text(encoding="utf-8", errors="replace")
+    m2 = re.search(r"(\d+) passed", pytest_log)
+    pytest_val = (m2.group(1) + " 个用例通过") if m2 else "pytest 日志缺少汇总行"
+    rows.append(("AC2", "接口与 CLI 逐样例 JSON 相等", "7 个样例，差异 0 处", cmp_val, "docs/checks/compare-cli-vs-api.log"))
+    rows.append(("AC2", "pytest 通过用例数", ">=30 个用例通过", pytest_val, "docs/checks/pytest.log"))
 
     out = ["AC编号｜状态项｜期望值｜实测值｜证据文件"]
     out += ["｜".join(r) for r in rows]

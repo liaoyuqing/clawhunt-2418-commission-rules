@@ -1,0 +1,106 @@
+{
+  "case_id": "N06",
+  "version_no": 1,
+  "effective_from": "2026-07-01",
+  "base_cents": 60000000,
+  "tier_fee_cents": 1000000,
+  "factor_bp": 10000,
+  "quota_cents": 1000000,
+  "cap_hit": false,
+  "capped_cents": 1000000,
+  "primary_cents": 1000000,
+  "coop_cents": 0,
+  "clawback_kind": "ratio",
+  "clawback_cents": 400000,
+  "claw_primary_cents": 400000,
+  "claw_coop_cents": 0,
+  "net_cents": 600000,
+  "net_primary_cents": 600000,
+  "net_coop_cents": 0,
+  "tiers": [
+    {
+      "row_no": 1,
+      "lower_cents": 0,
+      "upper_cents": 10000000,
+      "rate_bp": 300,
+      "width_cents": 10000000,
+      "fee_cents": 300000,
+      "formula": "10000000 × 300 ÷ 10000 = 300000 分"
+    },
+    {
+      "row_no": 2,
+      "lower_cents": 10000000,
+      "upper_cents": 30000000,
+      "rate_bp": 200,
+      "width_cents": 20000000,
+      "fee_cents": 400000,
+      "formula": "20000000 × 200 ÷ 10000 = 400000 分"
+    },
+    {
+      "row_no": 3,
+      "lower_cents": 30000000,
+      "upper_cents": null,
+      "rate_bp": 100,
+      "width_cents": 30000000,
+      "fee_cents": 300000,
+      "formula": "30000000 × 100 ÷ 10000 = 300000 分"
+    }
+  ],
+  "steps": [
+    {
+      "step": "选版本",
+      "formula": "签约日 2026-07-30 → 版本 v1（2026-07-01 生效）"
+    },
+    {
+      "step": "计提基数",
+      "formula": "60000000 - 0 - 0 = 60000000 分",
+      "cents": 60000000
+    },
+    {
+      "step": "阶梯第1行",
+      "formula": "10000000 × 300 ÷ 10000 = 300000 分",
+      "cents": 300000
+    },
+    {
+      "step": "阶梯第2行",
+      "formula": "20000000 × 200 ÷ 10000 = 400000 分",
+      "cents": 400000
+    },
+    {
+      "step": "阶梯第3行",
+      "formula": "30000000 × 100 ÷ 10000 = 300000 分",
+      "cents": 300000
+    },
+    {
+      "step": "阶梯提成合计",
+      "formula": "300000 + 400000 + 300000 = 1000000 分",
+      "cents": 1000000
+    },
+    {
+      "step": "折扣系数",
+      "formula": "1000000 × 10000 ÷ 10000 = 1000000 分",
+      "cents": 1000000
+    },
+    {
+      "step": "单合同封顶",
+      "formula": "min(1000000, 1500000) = 1000000 分",
+      "cents": 1000000
+    },
+    {
+      "step": "主协分配",
+      "formula": "主谈 = 1000000 × 10000 ÷ 10000 = 1000000 分；协谈 = 1000000 - 1000000 = 0 分",
+      "cents": 1000000
+    },
+    {
+      "step": "扣回",
+      "formula": "退款 24000000 × 已计提 1000000 ÷ 合同金额 60000000 = 400000 分（half_up）",
+      "cents": 400000
+    },
+    {
+      "step": "应发",
+      "formula": "应发 = 1000000 - 400000 = 600000 分（主谈 600000 分 + 协谈 0 分）",
+      "cents": 600000
+    }
+  ],
+  "net_yuan": "6000.00 元"
+}

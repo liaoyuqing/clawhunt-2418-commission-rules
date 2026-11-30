@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "N01",
+    "contract_sign_date": "2026-08-10",
+    "contract_amount_cents": 40000000,
+    "received_cents": 20000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 10000,
+    "primary_ratio_bp": 10000
+  },
+  {
+    "case_id": "N02",
+    "contract_sign_date": "2026-11-05",
+    "contract_amount_cents": 60000000,
+    "received_cents": 45000000,
+    "deposit_cents": 5000000,
+    "pass_through_cents": 300000,
+    "discount_bp": 10000,
+    "primary_ratio_bp": 10000
+  },
+  {
+    "case_id": "N03",
+    "contract_sign_date": "2026-09-30",
+    "contract_amount_cents": 50000000,
+    "received_cents": 30000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 8800,
+    "primary_ratio_bp": 10000
+  },
+  {
+    "case_id": "N04",
+    "contract_sign_date": "2026-08-15",
+    "contract_amount_cents": 150000000,
+    "received_cents": 120000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 10000,
+    "primary_ratio_bp": 10000
+  },
+  {
+    "case_id": "N05",
+    "contract_sign_date": "2026-12-02",
+    "contract_amount_cents": 8000000,
+    "received_cents": 8000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 10000,
+    "primary_ratio_bp": 7000
+  },
+  {
+    "case_id": "N06",
+    "contract_sign_date": "2026-07-30",
+    "contract_amount_cents": 60000000,
+    "received_cents": 60000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 10000,
+    "primary_ratio_bp": 10000,
+    "refund_cents": 24000000
+  },
+  {
+    "case_id": "N07",
+    "contract_sign_date": "2026-09-25",
+    "contract_amount_cents": 20000000,
+    "received_cents": 20000000,
+    "deposit_cents": 0,
+    "pass_through_cents": 0,
+    "discount_bp": 9500,
+    "primary_ratio_bp": 10000,
+    "refund_cents": 3000000
+  }
+]

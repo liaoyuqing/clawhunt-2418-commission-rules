@@ -1,0 +1,7 @@
+MD  docs/commission-rules-handbook.md bytes=20779 sha256_16=2a1906994ade0aec chars=11780
+PDF docs/commission-rules-handbook.pdf bytes=103852
+PDF pages=7 text_chars=10119
+章节数=5 PDF 缺失章节=无
+样例应发金额在 PDF 中出现：N01=True, N02=True, N03=True, N04=True, N05=True, N06=True
+RESULT=PASS
+[exit code: 0]

@@ -1,0 +1,86 @@
+[
+  {
+    "version_no": 1,
+    "effective_from": "2026-07-01",
+    "status": "active",
+    "rows": [
+      {
+        "row_no": 1,
+        "lower_cents": 0,
+        "upper_cents": 10000000,
+        "rate_bp": 300
+      },
+      {
+        "row_no": 2,
+        "lower_cents": 10000000,
+        "upper_cents": 30000000,
+        "rate_bp": 200
+      },
+      {
+        "row_no": 3,
+        "lower_cents": 30000000,
+        "upper_cents": null,
+        "rate_bp": 100
+      }
+    ],
+    "discount_tiers": [
+      {
+        "max_discount_bp": 9000,
+        "factor_bp": 9000
+      },
+      {
+        "max_discount_bp": 9500,
+        "factor_bp": 9500
+      },
+      {
+        "max_discount_bp": 10000,
+        "factor_bp": 10000
+      }
+    ],
+    "cap_per_contract_cents": 1500000,
+    "primary_share_bp": 7000,
+    "refund_round_mode": "half_up"
+  },
+  {
+    "version_no": 2,
+    "effective_from": "2026-10-01",
+    "status": "active",
+    "rows": [
+      {
+        "row_no": 1,
+        "lower_cents": 0,
+        "upper_cents": 10000000,
+        "rate_bp": 250
+      },
+      {
+        "row_no": 2,
+        "lower_cents": 10000000,
+        "upper_cents": 30000000,
+        "rate_bp": 180
+      },
+      {
+        "row_no": 3,
+        "lower_cents": 30000000,
+        "upper_cents": null,
+        "rate_bp": 100
+      }
+    ],
+    "discount_tiers": [
+      {
+        "max_discount_bp": 9000,
+        "factor_bp": 8800
+      },
+      {
+        "max_discount_bp": 9500,
+        "factor_bp": 9500
+      },
+      {
+        "max_discount_bp": 10000,
+        "factor_bp": 10000
+      }
+    ],
+    "cap_per_contract_cents": 1200000,
+    "primary_share_bp": 7000,
+    "refund_round_mode": "half_up"
+  }
+]

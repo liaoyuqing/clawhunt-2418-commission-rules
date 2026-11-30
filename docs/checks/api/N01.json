@@ -1,0 +1,92 @@
+{
+  "case_id": "N01",
+  "version_no": 1,
+  "effective_from": "2026-07-01",
+  "base_cents": 20000000,
+  "tier_fee_cents": 500000,
+  "factor_bp": 10000,
+  "quota_cents": 500000,
+  "cap_hit": false,
+  "capped_cents": 500000,
+  "primary_cents": 500000,
+  "coop_cents": 0,
+  "clawback_kind": "none",
+  "clawback_cents": 0,
+  "claw_primary_cents": 0,
+  "claw_coop_cents": 0,
+  "net_cents": 500000,
+  "net_primary_cents": 500000,
+  "net_coop_cents": 0,
+  "tiers": [
+    {
+      "row_no": 1,
+      "lower_cents": 0,
+      "upper_cents": 10000000,
+      "rate_bp": 300,
+      "width_cents": 10000000,
+      "fee_cents": 300000,
+      "formula": "10000000 × 300 ÷ 10000 = 300000 分"
+    },
+    {
+      "row_no": 2,
+      "lower_cents": 10000000,
+      "upper_cents": 30000000,
+      "rate_bp": 200,
+      "width_cents": 10000000,
+      "fee_cents": 200000,
+      "formula": "10000000 × 200 ÷ 10000 = 200000 分"
+    }
+  ],
+  "steps": [
+    {
+      "step": "选版本",
+      "formula": "签约日 2026-08-10 → 版本 v1（2026-07-01 生效）"
+    },
+    {
+      "step": "计提基数",
+      "formula": "20000000 - 0 - 0 = 20000000 分",
+      "cents": 20000000
+    },
+    {
+      "step": "阶梯第1行",
+      "formula": "10000000 × 300 ÷ 10000 = 300000 分",
+      "cents": 300000
+    },
+    {
+      "step": "阶梯第2行",
+      "formula": "10000000 × 200 ÷ 10000 = 200000 分",
+      "cents": 200000
+    },
+    {
+      "step": "阶梯提成合计",
+      "formula": "300000 + 200000 = 500000 分",
+      "cents": 500000
+    },
+    {
+      "step": "折扣系数",
+      "formula": "500000 × 10000 ÷ 10000 = 500000 分",
+      "cents": 500000
+    },
+    {
+      "step": "单合同封顶",
+      "formula": "min(500000, 1500000) = 500000 分",
+      "cents": 500000
+    },
+    {
+      "step": "主协分配",
+      "formula": "主谈 = 500000 × 10000 ÷ 10000 = 500000 分；协谈 = 500000 - 500000 = 0 分",
+      "cents": 500000
+    },
+    {
+      "step": "扣回",
+      "formula": "本期无退款、未触发提前终止条款：扣回 0 分",
+      "cents": 0
+    },
+    {
+      "step": "应发",
+      "formula": "应发 = 500000 - 0 = 500000 分（主谈 500000 分 + 协谈 0 分）",
+      "cents": 500000
+    }
+  ],
+  "net_yuan": "5000.00 元"
+}

@@ -1,0 +1,161 @@
+{
+  "system": "会员空间平台 · 管理驾驶舱",
+  "routeRoot": "/admin/commission",
+  "pages": [
+    {
+      "id": "rule-list",
+      "path": "/admin/commission/rules",
+      "title": "提成规则表 · 版本列表",
+      "fields": [
+        "版本号",
+        "状态",
+        "生效日",
+        "阶梯档数",
+        "封顶(分)",
+        "主谈比例(万分比)",
+        "创建人",
+        "操作"
+      ],
+      "actions": [
+        "新建草稿",
+        "编辑",
+        "提交审批",
+        "审批",
+        "生效",
+        "查看历史"
+      ]
+    },
+    {
+      "id": "rule-draft",
+      "path": "/admin/commission/rules/new",
+      "title": "提成规则表 · 新建草稿",
+      "fields": [
+        "生效日 effective_from",
+        "备注",
+        "阶梯行表格 rows[]",
+        "折扣系数表 discount_tiers[]",
+        "单合同封顶 cap_per_contract_cents",
+        "主谈比例 primary_share_bp",
+        "退款取整 refund_round_mode"
+      ],
+      "actions": [
+        "保存草稿",
+        "校验规则",
+        "取消"
+      ]
+    },
+    {
+      "id": "rule-edit",
+      "path": "/admin/commission/rules/{version_no}/edit",
+      "title": "提成规则表 · 编辑规则行",
+      "fields": [
+        "行号 row_no",
+        "下限(分) lower_cents",
+        "上限(分) upper_cents",
+        "计提率(万分比) rate_bp",
+        "折扣档 max_discount_bp / factor_bp"
+      ],
+      "actions": [
+        "添加行",
+        "删除行",
+        "上移",
+        "下移",
+        "保存草稿"
+      ]
+    },
+    {
+      "id": "rule-submit",
+      "path": "/admin/commission/rules/{version_no}/submit",
+      "title": "提成规则表 · 提交审批",
+      "fields": [
+        "变更摘要",
+        "影响口径说明",
+        "审批人",
+        "期望生效日"
+      ],
+      "actions": [
+        "提交审批",
+        "撤回草稿"
+      ]
+    },
+    {
+      "id": "rule-approve",
+      "path": "/admin/commission/approvals",
+      "title": "提成规则表 · 审批待办",
+      "fields": [
+        "单据号",
+        "版本号",
+        "提交人",
+        "提交时间",
+        "校验结果",
+        "驳回意见(必填)"
+      ],
+      "actions": [
+        "通过",
+        "驳回"
+      ]
+    },
+    {
+      "id": "rule-history",
+      "path": "/admin/commission/rules/{version_no}/history",
+      "title": "提成规则表 · 历史版本",
+      "fields": [
+        "版本号",
+        "生效区间",
+        "状态",
+        "变更类型",
+        "操作人",
+        "操作时间"
+      ],
+      "actions": [
+        "对比当前版本",
+        "导出该版本配置"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "F1",
+      "name": "新建草稿",
+      "page": "/admin/commission/rules → 新建草稿",
+      "path": "/admin/commission/rules/new",
+      "screenshotSlot": "图 2-1",
+      "shot": "docs/checks/shots/flow-F1-draft.png"
+    },
+    {
+      "id": "F2",
+      "name": "编辑规则行",
+      "page": "/admin/commission/rules/{version_no}/edit",
+      "screenshotSlot": "图 2-2",
+      "shot": "docs/checks/shots/flow-F2-edit.png"
+    },
+    {
+      "id": "F3",
+      "name": "提交审批",
+      "page": "/admin/commission/rules/{version_no}/submit",
+      "screenshotSlot": "图 2-3",
+      "shot": "docs/checks/shots/flow-F3-submit.png"
+    },
+    {
+      "id": "F4",
+      "name": "审批与驳回",
+      "page": "/admin/commission/approvals",
+      "screenshotSlot": "图 2-4",
+      "shot": "docs/checks/shots/flow-F4-approve.png"
+    },
+    {
+      "id": "F5",
+      "name": "生效",
+      "page": "/admin/commission/rules → 生效",
+      "screenshotSlot": "图 2-5",
+      "shot": "docs/checks/shots/flow-F5-activate.png"
+    },
+    {
+      "id": "F6",
+      "name": "回看历史版本",
+      "page": "/admin/commission/rules/{version_no}/history",
+      "screenshotSlot": "图 2-6",
+      "shot": "docs/checks/shots/flow-F6-history.png"
+    }
+  ]
+}

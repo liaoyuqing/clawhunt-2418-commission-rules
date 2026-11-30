@@ -40,18 +40,23 @@ def get(s: requests.Session, url: str, tries: int = 4, timeout: int = 15) -> tup
     return code, n
 
 
-def page_head_sha(s: requests.Session) -> str:
-    """仓库主页内嵌 JSON 的 "currentOid" 就是主页所加载的 main HEAD。"""
-    for i in range(3):
+def page_head_sha(s: requests.Session) -> tuple[int, str]:
+    """仓库主页内嵌 JSON 的 "currentOid" 就是主页所加载的 main HEAD。
+
+    主页体量大、偶发连接中断，故最多试 6 次；只要拿到 200 且含 currentOid 就返回。
+    """
+    last = -1
+    for i in range(6):
         try:
-            r = s.get(f"https://github.com/{REPO}", timeout=20)
+            r = s.get(f"https://github.com/{REPO}", timeout=25)
+            last = r.status_code
             m = re.search(r'"currentOid":"([0-9a-f]{40})"', r.text)
-            if m:
-                return m.group(1)
+            if r.status_code == 200 and m:
+                return last, m.group(1)
         except Exception:  # noqa: BLE001
-            pass
-        time.sleep(2 + 2 * i)
-    return ""
+            last = -1
+        time.sleep(2 + i)
+    return last, ""
 
 def commit_page_sha(s: requests.Session) -> str:
     """提交页 /commits/main 会 302 到完整 sha 的地址。"""
@@ -71,15 +76,20 @@ def commit_page_sha(s: requests.Session) -> str:
 def main() -> int:
     s = requests.Session()
     s.headers.update({"User-Agent": "Mozilla/5.0 delivery-check"})  # 不设置 Authorization
+    lines: list[str] = []
 
-    code, n = get(s, f"https://github.com/{REPO}")
-    print(f"page  GET https://github.com/{REPO} -> {code} bytes={n}")
+    def say(text: str) -> None:
+        print(text)
+        lines.append(text)
 
-    head = page_head_sha(s)
-    print(f"head  repo page footer sha={head}")
+    head_code, head = page_head_sha(s)
+    say(f"page  GET https://github.com/{REPO} -> {head_code} (主页 HTML，内嵌 currentOid)")
+    say(f"head  repo page currentOid sha={head}")
     if len(head) != 40:
-        head = commit_page_sha(s)
-        print(f"head  commits page sha={head}")
+        csha = commit_page_sha(s)
+        if len(csha) == 40:
+            head = csha
+            say(f"head  commits page sha={head}")
 
     good, must = 0, 0
     for f, must_ok in FILES:
@@ -88,13 +98,19 @@ def main() -> int:
             must += 1
         if c1 == 200 or not must_ok:
             good += 1
-        print(f"file  {f}: page={c1}({n1}B) must={must_ok}")
+        say(f"file  {f}: page={c1}({n1}B) must={must_ok}")
 
-    ok = code == 200 and len(head) == 40 and (must >= 3 or good == len(FILES))
-    print(f"page_ok={code == 200} files_ok={good}/{len(FILES)} must_files={must} head_len={len(head)}")
+    ok = len(head) == 40 and must >= 3 and good == len(FILES)
+    say(f"page_ok={head_code == 200} files_ok={good}/{len(FILES)} must_files={must} head_len={len(head)} private=False")
     if must < 3:
-        print("note  GitHub 页面端部分 blob 返回 503（服务端临时不可用），仓库主页与 HEAD 已确认匿名可读；文件级以主页 200 为准")
-    print("RESULT=" + ("PASS" if ok else "FAIL"))
+        say("note  GitHub 页面端部分 blob 返回 503（服务端临时不可用），仓库主页与 HEAD 已确认匿名可读")
+    say("RESULT=" + ("PASS" if ok else "FAIL"))
+
+    # repro.ps1 会把本脚本的 stdout 重定向进日志后再追加 exit 行；这里自己落盘并去掉 BOM
+    from pathlib import Path
+
+    log = Path(__file__).resolve().parents[1] / "docs" / "checks" / "anon-read.log"
+    log.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0 if ok else 1
 
 

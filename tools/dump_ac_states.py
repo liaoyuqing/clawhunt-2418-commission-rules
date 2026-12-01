@@ -54,6 +54,14 @@ def main() -> int:
         rows.append(("AC2", f"{cid} 应发（手册 vs 试算器）", str(results[cid]["net_cents"]),
                      "一致" if str(results[cid]["net_cents"]) in md else "不一致",
                      f"docs/checks/shots/{cid}.png; docs/checks/samples.json"))
+    # N05 主协分配尾差证据：主谈四舍五入后比截断多出的分由协谈吸收，A+B=T
+    n05 = results["N05"]
+    n05_floor = n05["capped_cents"] * 7000 // 10000
+    n05_tail = n05["primary_cents"] - n05_floor
+    rows.append(("AC1", "N05 主协分配产生非零尾差（主谈 ≠ floor(额度×比例/10000)）", "尾差 >=1 分且 A+B=T",
+                 (f"主谈 {n05['primary_cents']} 分 - 截断 {n05_floor} 分 = 尾差 {n05_tail} 分；"
+                  f"协谈 {n05['coop_cents']} 分；{n05['primary_cents']}+{n05['coop_cents']}={n05['capped_cents']} 分"),
+                 "docs/checks/samples-steps.log; docs/checks/samples.json"))
     # 这两项的实测值必须从证据文件现算，不能写死成「见日志」
     cmp_log = (CHECKS / "compare-cli-vs-api.log").read_text(encoding="utf-8")
     m = re.search(r"cases=(\d+) field_diffs=(\d+)", cmp_log)

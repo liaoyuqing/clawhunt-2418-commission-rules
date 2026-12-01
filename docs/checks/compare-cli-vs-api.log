@@ -60,17 +60,17 @@
   逐步计算行数 CLI=11 API=11 
 [N05] 全量 JSON 相等=True
   version_no           CLI=2            API=2            OK
-  base_cents           CLI=8000000      API=8000000      OK
-  tier_fee_cents       CLI=200000       API=200000       OK
+  base_cents           CLI=8000040      API=8000040      OK
+  tier_fee_cents       CLI=200001       API=200001       OK
   factor_bp            CLI=10000        API=10000        OK
-  quota_cents          CLI=200000       API=200000       OK
+  quota_cents          CLI=200001       API=200001       OK
   cap_hit              CLI=False        API=False        OK
-  capped_cents         CLI=200000       API=200000       OK
-  primary_cents        CLI=140000       API=140000       OK
+  capped_cents         CLI=200001       API=200001       OK
+  primary_cents        CLI=140001       API=140001       OK
   coop_cents           CLI=60000        API=60000        OK
   clawback_cents       CLI=0            API=0            OK
-  net_cents            CLI=200000       API=200000       OK
-  net_primary_cents    CLI=140000       API=140000       OK
+  net_cents            CLI=200001       API=200001       OK
+  net_primary_cents    CLI=140001       API=140001       OK
   net_coop_cents       CLI=60000        API=60000        OK
   逐步计算行数 CLI=9 API=9 
 [N06] 全量 JSON 相等=True
@@ -105,4 +105,5 @@
   逐步计算行数 CLI=10 API=10 
 cases=7 field_diffs=0
 RESULT=PASS
+
 [exit code: 0]

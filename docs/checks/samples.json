@@ -399,20 +399,20 @@
     "case_id": "N05",
     "version_no": 2,
     "effective_from": "2026-10-01",
-    "base_cents": 8000000,
-    "tier_fee_cents": 200000,
+    "base_cents": 8000040,
+    "tier_fee_cents": 200001,
     "factor_bp": 10000,
-    "quota_cents": 200000,
+    "quota_cents": 200001,
     "cap_hit": false,
-    "capped_cents": 200000,
-    "primary_cents": 140000,
+    "capped_cents": 200001,
+    "primary_cents": 140001,
     "coop_cents": 60000,
     "clawback_kind": "none",
     "clawback_cents": 0,
     "claw_primary_cents": 0,
     "claw_coop_cents": 0,
-    "net_cents": 200000,
-    "net_primary_cents": 140000,
+    "net_cents": 200001,
+    "net_primary_cents": 140001,
     "net_coop_cents": 60000,
     "tiers": [
       {
@@ -420,9 +420,9 @@
         "lower_cents": 0,
         "upper_cents": 10000000,
         "rate_bp": 250,
-        "width_cents": 8000000,
-        "fee_cents": 200000,
-        "formula": "8000000 × 250 ÷ 10000 = 200000 分"
+        "width_cents": 8000040,
+        "fee_cents": 200001,
+        "formula": "8000040 × 250 ÷ 10000 = 200001 分"
       }
     ],
     "steps": [
@@ -432,33 +432,33 @@
       },
       {
         "step": "计提基数",
-        "formula": "8000000 - 0 - 0 = 8000000 分",
-        "cents": 8000000
+        "formula": "8000040 - 0 - 0 = 8000040 分",
+        "cents": 8000040
       },
       {
         "step": "阶梯第1行",
-        "formula": "8000000 × 250 ÷ 10000 = 200000 分",
-        "cents": 200000
+        "formula": "8000040 × 250 ÷ 10000 = 200001 分",
+        "cents": 200001
       },
       {
         "step": "阶梯提成合计",
-        "formula": "200000 = 200000 分",
-        "cents": 200000
+        "formula": "200001 = 200001 分",
+        "cents": 200001
       },
       {
         "step": "折扣系数",
-        "formula": "200000 × 10000 ÷ 10000 = 200000 分",
-        "cents": 200000
+        "formula": "200001 × 10000 ÷ 10000 = 200001 分",
+        "cents": 200001
       },
       {
         "step": "单合同封顶",
-        "formula": "min(200000, 1200000) = 200000 分",
-        "cents": 200000
+        "formula": "min(200001, 1200000) = 200001 分",
+        "cents": 200001
       },
       {
         "step": "主协分配",
-        "formula": "主谈 = 200000 × 7000 ÷ 10000 = 140000 分；协谈 = 200000 - 140000 = 60000 分",
-        "cents": 200000
+        "formula": "主谈 = 200001 × 7000 ÷ 10000 = 140000.7 分，四舍五入 = 140001 分（按比例截断为 140000 分，尾差 1 分由协谈吸收）；协谈 = 200001 - 140001 = 60000 分；140001 + 60000 = 200001 分",
+        "cents": 200001
       },
       {
         "step": "扣回",
@@ -467,11 +467,11 @@
       },
       {
         "step": "应发",
-        "formula": "应发 = 200000 - 0 = 200000 分（主谈 140000 分 + 协谈 60000 分）",
-        "cents": 200000
+        "formula": "应发 = 200001 - 0 = 200001 分（主谈 140001 分 + 协谈 60000 分）",
+        "cents": 200001
       }
     ],
-    "net_yuan": "2000.00 元"
+    "net_yuan": "2000.01 元"
   },
   {
     "case_id": "N06",
@@ -672,4 +672,5 @@
     "net_yuan": "4037.50 元"
   }
 ]
+
 [exit code: 0]

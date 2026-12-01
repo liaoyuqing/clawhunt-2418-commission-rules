@@ -2,10 +2,11 @@ POST /api/v1/commission/preview case=N01 status=200 net_cents=500000
 POST /api/v1/commission/preview case=N02 status=200 net_cents=707000
 POST /api/v1/commission/preview case=N03 status=200 net_cents=630000
 POST /api/v1/commission/preview case=N04 status=200 net_cents=1500000
-POST /api/v1/commission/preview case=N05 status=200 net_cents=200000
+POST /api/v1/commission/preview case=N05 status=200 net_cents=200001
 POST /api/v1/commission/preview case=N06 status=200 net_cents=600000
 POST /api/v1/commission/preview case=N07 status=200 net_cents=403750
 GET /healthz status=200 body={"ok":true}
 GET /api/v1/commission/versions status=200 versions=[1, 2]
 RESULT=PASS
+
 [exit code: 0]

@@ -89,6 +89,18 @@ def _split(total: int, part_bp: int) -> tuple[int, int]:
     return primary, total - primary
 
 
+def split_formula(total: int, part_bp: int, primary: int, coop: int) -> str:
+    """主协分配的逐步算式：整除时给一行简短算式，带尾差时把四舍五入、截断值与尾差分值写出来。"""
+    floor_part = total * part_bp // BP
+    tail = primary - floor_part
+    if tail == 0:
+        return f"主谈 = {total} × {part_bp} ÷ {BP} = {primary} 分；协谈 = {total} - {primary} = {coop} 分"
+    exact = f"{total * part_bp / BP:.4f}".rstrip("0").rstrip(".")
+    return (f"主谈 = {total} × {part_bp} ÷ {BP} = {exact} 分，四舍五入 = {primary} 分"
+            f"（按比例截断为 {floor_part} 分，尾差 {tail} 分由协谈吸收）；"
+            f"协谈 = {total} - {primary} = {coop} 分；{primary} + {coop} = {total} 分")
+
+
 def calculate(inp: SettlementInput, versions: list[RuleSet]) -> dict[str, Any]:
     """执行一次完整试算，返回可直接 JSON 落库/落日志的结构化结果。"""
     rs = select_version(versions, inp.contract_sign_date)
@@ -161,7 +173,7 @@ def calculate(inp: SettlementInput, versions: list[RuleSet]) -> dict[str, Any]:
         {"step": "阶梯提成合计", "formula": " + ".join(str(t["fee_cents"]) for t in tiers) + f" = {tier_fee} 分", "cents": tier_fee},
         {"step": "折扣系数", "formula": f"{tier_fee} × {factor_bp} ÷ 10000 = {quota} 分", "cents": quota},
         {"step": "单合同封顶", "formula": (f"min({quota}, {cap}) = {capped} 分" if cap is not None else f"未配置封顶，额度维持 {quota} 分"), "cents": capped},
-        {"step": "主协分配", "formula": f"主谈 = {capped} × {inp.primary_ratio_bp} ÷ 10000 = {primary_cap} 分；协谈 = {capped} - {primary_cap} = {coop_cap} 分", "cents": capped},
+        {"step": "主协分配", "formula": split_formula(capped, inp.primary_ratio_bp, primary_cap, coop_cap), "cents": capped},
         {"step": "扣回", "formula": claw_formula, "cents": claw_total},
         {"step": "应发", "formula": f"应发 = {capped} - {claw_total} = {net_cap} 分（主谈 {net_primary} 分 + 协谈 {net_coop} 分）", "cents": net_cap},
     ]

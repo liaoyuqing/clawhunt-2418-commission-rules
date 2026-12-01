@@ -64,7 +64,7 @@ EXPECTED = {
     "N02": dict(version_no=2, base=39700000, tier=707000, quota=707000, capped=707000, net=707000),
     "N03": dict(version_no=1, base=30000000, tier=700000, quota=630000, capped=630000, net=630000),
     "N04": dict(version_no=1, base=120000000, tier=1600000, quota=1600000, capped=1500000, net=1500000),
-    "N05": dict(version_no=2, base=8000000, tier=200000, quota=200000, capped=200000, net=200000),
+    "N05": dict(version_no=2, base=8000040, tier=200001, quota=200001, capped=200001, net=200001),
     "N06": dict(version_no=1, base=60000000, tier=1000000, quota=1000000, capped=1000000, net=600000),
     "N07": dict(version_no=1, base=20000000, tier=500000, quota=475000, capped=475000, net=403750),
 }
@@ -93,9 +93,39 @@ def test_n04_cap_triggered():
 def test_n05_primary_coop_split_sums_to_total():
     inp = next(c for c in CASES if c.case_id == "N05")
     res = calculate(inp, VERSIONS)
-    assert res["primary_cents"] == 140000
+    # 主谈 200001 × 7000 ÷ 10000 = 140000.7 四舍五入 = 140001（截断 140000，尾差 1 分归协谈）
+    assert res["primary_cents"] == 140001
     assert res["coop_cents"] == 60000
     assert res["primary_cents"] + res["coop_cents"] == res["capped_cents"]
+
+
+def test_exists_nonzero_tail_sample():
+    """至少存在一个文档样例：主谈+协谈=额度、协谈≥1、且主谈≠floor(额度×比例/10000)（确实产生非零尾差）。"""
+    docs_cases = [c for c in CASES if c.case_id in ("N01", "N02", "N03", "N04", "N05", "N06")]
+    tail_cases = []
+    for inp in docs_cases:
+        res = calculate(inp, VERSIONS)
+        total = res["capped_cents"]
+        primary = res["primary_cents"]
+        coop = res["coop_cents"]
+        floor_part = total * inp.primary_ratio_bp // 10000
+        if primary + coop == total and coop >= 1 and primary != floor_part:
+            tail_cases.append(inp.case_id)
+    assert tail_cases, "没有任何样例产生非零尾差"
+    assert "N05" in tail_cases
+    # N05 的尾差正好是 1 分，且「主协分配」这一步把四舍五入与尾差写进了算式
+    n05 = calculate(next(c for c in CASES if c.case_id == "N05"), VERSIONS)
+    assert n05["primary_cents"] - (n05["capped_cents"] * 7000 // 10000) == 1
+    step = next(s for s in n05["steps"] if s["step"] == "主协分配")
+    assert "尾差 1 分由协谈吸收" in step["formula"]
+    assert "140001 + 60000 = 200001" in step["formula"]
+
+
+def test_tail_formula_absent_when_exact():
+    """整除的样例不额外打印尾差说明，避免逐步计算表噪音。"""
+    n01 = calculate(next(c for c in CASES if c.case_id == "N01"), VERSIONS)
+    step = next(s for s in n01["steps"] if s["step"] == "主协分配")
+    assert "尾差" not in step["formula"]
 
 
 def test_n07_ratio_clawback_odd_cents():

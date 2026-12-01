@@ -42,8 +42,8 @@
   {
     "case_id": "N05",
     "contract_sign_date": "2026-12-02",
-    "contract_amount_cents": 8000000,
-    "received_cents": 8000000,
+    "contract_amount_cents": 8000040,
+    "received_cents": 8000040,
     "deposit_cents": 0,
     "pass_through_cents": 0,
     "discount_bp": 10000,

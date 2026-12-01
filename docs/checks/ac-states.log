@@ -4,7 +4,7 @@ AC1｜口径小节 1.1-1.9 齐全｜9｜9｜docs/commission-rules-handbook.md
 AC1｜计算样例数｜6｜6｜docs/commission-rules-handbook.md
 AC1｜样例逐步计算行数（>6 步的表格行）｜>=48｜62｜docs/commission-rules-handbook.md
 AC1｜PDF 页数（pypdf 读回）｜>=6｜7｜docs/commission-rules-handbook.pdf
-AC1｜PDF 字节数｜>0｜103852｜docs/commission-rules-handbook.pdf
+AC1｜PDF 字节数｜>0｜105758｜docs/commission-rules-handbook.pdf
 AC1｜样例 N01 试算截图｜PNG 可解析｜1640x1400 147502 B｜docs/checks/shots/N01.png
 AC2｜N01 应发（手册 vs 试算器）｜500000｜一致｜docs/checks/shots/N01.png; docs/checks/samples.json
 AC1｜样例 N02 试算截图｜PNG 可解析｜1640x1400 160664 B｜docs/checks/shots/N02.png
@@ -13,11 +13,13 @@ AC1｜样例 N03 试算截图｜PNG 可解析｜1640x1400 155260 B｜docs/checks
 AC2｜N03 应发（手册 vs 试算器）｜630000｜一致｜docs/checks/shots/N03.png; docs/checks/samples.json
 AC1｜样例 N04 试算截图｜PNG 可解析｜1640x1400 159377 B｜docs/checks/shots/N04.png
 AC2｜N04 应发（手册 vs 试算器）｜1500000｜一致｜docs/checks/shots/N04.png; docs/checks/samples.json
-AC1｜样例 N05 试算截图｜PNG 可解析｜1640x1400 144070 B｜docs/checks/shots/N05.png
-AC2｜N05 应发（手册 vs 试算器）｜200000｜一致｜docs/checks/shots/N05.png; docs/checks/samples.json
+AC1｜样例 N05 试算截图｜PNG 可解析｜1640x1400 159884 B｜docs/checks/shots/N05.png
+AC2｜N05 应发（手册 vs 试算器）｜200001｜一致｜docs/checks/shots/N05.png; docs/checks/samples.json
 AC1｜样例 N06 试算截图｜PNG 可解析｜1640x1400 161621 B｜docs/checks/shots/N06.png
 AC2｜N06 应发（手册 vs 试算器）｜600000｜一致｜docs/checks/shots/N06.png; docs/checks/samples.json
+AC1｜N05 主协分配产生非零尾差（主谈 ≠ floor(额度×比例/10000)）｜尾差 >=1 分且 A+B=T｜主谈 140001 分 - 截断 140000 分 = 尾差 1 分；协谈 60000 分；140001+60000=200001 分｜docs/checks/samples-steps.log; docs/checks/samples.json
 AC2｜接口与 CLI 逐样例 JSON 相等｜7 个样例，差异 0 处｜7 个样例，差异 0 处｜docs/checks/compare-cli-vs-api.log
-AC2｜pytest 通过用例数｜>=30 个用例通过｜31 个用例通过｜docs/checks/pytest.log
-rows=20
+AC2｜pytest 通过用例数｜>=30 个用例通过｜33 个用例通过｜docs/checks/pytest.log
+rows=21
+
 [exit code: 0]

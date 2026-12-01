@@ -14,7 +14,7 @@
 | FastAPI 接口桩 | `commission/api_stub.py` | `POST /api/v1/commission/preview`，与 CLI 同函数同字段 |
 | 样例数据 | `data/samples.json`、`data/rule_versions.json` | 7 个样例（6 个文档样例 + N07 边界样例）、2 个虚构规则版本 |
 | mock 页面契约 | `data/mock_pages.json` | 6 个配置流程的页面路径与字段清单 |
-| 测试 | `tests/test_calculator.py`、`tests/test_api.py` | pytest，31 个用例 |
+| 测试 | `tests/test_calculator.py`、`tests/test_api.py` | pytest，32 个用例（含主协尾差断言） |
 | 证据日志 | `docs/checks/` | 真实运行原始输出，含退出码 |
 
 ## 环境与安装
@@ -27,7 +27,7 @@
 ## 运行
 
 ```bash
-# 1. 单测（31 个用例）
+# 1. 单测（32 个用例）
 python -m pytest -q
 
 # 2. 逐步计算（6 个文档样例 + N07，每步一行公式，单位分）
@@ -81,7 +81,7 @@ python -m uvicorn commission.api_stub:app --host <监听主机> --port <端口>
 | 超额累进阶梯，逐档四舍五入 | `calculator.tier_breakdown` |
 | 折扣系数（命中首个 tier） | `calculate` 第 3 步 |
 | 单合同封顶 | `calculate` 第 4 步 |
-| 主协分配，尾差归协谈 | `calculator._split` |
+| 主协分配，尾差归协谈（样例 N05 主谈四舍五入多 1 分由协谈吸收） | `calculator._split` |
 | 退款按比例扣回 / 90 天内终止全额扣回 | `calculate` 第 6 步 |
 | 取整 | `calculator.rule_half_up`（.5 进位，不用银行家舍入） |
 
@@ -93,7 +93,7 @@ python -m uvicorn commission.api_stub:app --host <监听主机> --port <端口>
 | N02 | 跨档 | v2 | 707000 |
 | N03 | 折扣降系数 | v1 | 630000 |
 | N04 | 触发封顶 | v1 | 1500000 |
-| N05 | 主协分配 | v2 | 200000 |
+| N05 | 主协分配尾差 | v2 | 200001 |
 | N06 | 部分退款扣回 | v1 | 600000 |
 
 ## 与其他工单的对接点

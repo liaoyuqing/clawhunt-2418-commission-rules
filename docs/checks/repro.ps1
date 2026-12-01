@@ -1,13 +1,17 @@
-<#
+﻿<#
 .SYNOPSIS
   AC 逐条复跑脚本（Windows PowerShell 5.1 / pwsh 7 均可）。金额单位：分；样例全部虚构。
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1 -Quick   # 跳过截图，只跑文档重建/试算/比对/单测
+  powershell -ExecutionPolicy Bypass -File docs/checks/repro.ps1 -Quick   # 跳过截图与文档重建，只跑试算/比对/单测
 #>
 param([switch]$Quick)
 $ErrorActionPreference = 'Stop'
+# 本脚本以 UTF-8(带 BOM) + CRLF 保存：Windows PowerShell 5.1 对无 BOM 的 UTF-8 脚本按 ANSI(GBK) 解码，
+# 中文注释会吞掉紧随其后的整行（曾导致 AC1 build-docs 一行被整行跳过），且日志中文变乱码。
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+$OutputEncoding = New-Object System.Text.UTF8Encoding($false)
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUTF8 = '1'
 $py = if ($env:PYTHON_EXE) { $env:PYTHON_EXE } else { 'python' }
@@ -18,14 +22,27 @@ Set-Location $root
 $summary = @()
 function Run-Step {
   param([string]$Name, [string]$Log, [string[]]$ArgList, [switch]$Soft)
-  # 先重置退出码：PowerShell 把原生命令的 stderr 包装成 ErrorRecord 时 Try/Catch 仍会执行，不能用 $? 判断
-  $global:LASTEXITCODE = 0
-  $out = & $py @ArgList 2>&1
-  $code = $LASTEXITCODE
-  # 原始输出落盘（UTF-8 无 BOM，CRLF 换行），末行追加退出码
-  $text = ($out | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { $_.ToString() } else { [string]$_ } }) -join "`r`n"
-  [System.IO.File]::WriteAllText((Join-Path $checks $Log), $text + "`r`n[exit code: $code]`r`n", (New-Object System.Text.UTF8Encoding($false)))
-  $out | Select-Object -Last 3 | ForEach-Object { Write-Host "    $_" }   # 只回显末 3 行，完整输出在日志里
+  # 用 Start-Process 把子进程输出直接落到临时文件：字节级搬运，不经过 PowerShell 的字符串解码，
+  # 避免中文在 GBK/UTF-8 之间来回转码失真（5.1 按 [Console]::OutputEncoding 解码原生命令输出）。
+  $stamp = [guid]::NewGuid().ToString('N')
+  $outFile = Join-Path $env:TEMP "runstep_${stamp}_out.txt"
+  $errFile = Join-Path $env:TEMP "runstep_${stamp}_err.txt"
+  $proc = Start-Process -FilePath $py -ArgumentList $ArgList -NoNewWindow -Wait -PassThru `
+            -RedirectStandardOutput $outFile -RedirectStandardError $errFile
+  $code = $proc.ExitCode
+  $outBytes = [System.IO.File]::ReadAllBytes($outFile)
+  $errBytes = [System.IO.File]::ReadAllBytes($errFile)
+  $tailBytes = (New-Object System.Text.UTF8Encoding($false)).GetBytes("`r`n[exit code: $code]`r`n")
+  $all = New-Object System.Collections.Generic.List[byte]
+  $all.AddRange($outBytes)
+  if ($errBytes.Length -gt 0) { $all.AddRange($errBytes) }
+  $all.AddRange($tailBytes)
+  [System.IO.File]::WriteAllBytes((Join-Path $checks $Log), $all.ToArray())
+  Remove-Item $outFile, $errFile -ErrorAction SilentlyContinue
+  # 回显末 3 行（按 UTF-8 解码，仅供控制台查看，完整输出以日志文件为准）
+  $utf8 = New-Object System.Text.UTF8Encoding($false)
+  $text = $utf8.GetString($outBytes)
+  ($text -split "`r?`n" | Where-Object { $_.Trim() -ne '' } | Select-Object -Last 3) | ForEach-Object { Write-Host "    $_" }
   $script:summary += [pscustomobject]@{ Step = $Name; ExitCode = $code; Log = "docs/checks/$Log" }
   if ($code -ne 0 -and $Soft) { Write-Warning "soft step failed: $Name (exit $code), 见 docs/checks/$Log"; return }
   if ($code -ne 0) { throw "step failed: $Name (exit $code)" }
@@ -55,9 +72,11 @@ if ($runAll) {
 }
 
 # 软步骤：匿名可读复核依赖本机到 github.com 的网络，失败只记录不中断；结果看 anon-read.log 的 RESULT 行
-# AC2 匿名复核（软步骤）：依赖本机到 github.com 的网络，失败只记录不中断；每次运行覆盖上一份
 Run-Step 'AC2 anon-read (soft)' 'anon-read.log' @('tools/anon_read.py') -Soft
 
-$summary | Format-Table -AutoSize | Tee-Object -FilePath (Join-Path $checks 'repro-summary.log')
+# 汇总表按 UTF-8 落盘（Tee-Object 在 5.1 下写 UTF-16，与其他日志编码不一致）
+$table = ($summary | Format-Table -AutoSize | Out-String)
+Write-Host $table
+[System.IO.File]::WriteAllText((Join-Path $checks 'repro-summary.log'), $table, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "repro done: $($summary.Count) steps, hard steps all exit 0"
 exit 0

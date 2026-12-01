@@ -1,12 +1,10 @@
 page  GET https://github.com/liaoyuqing/clawhunt-2418-commission-rules -> 200 (主页 HTML，内嵌 currentOid)
-head  repo page currentOid sha=4baabec73e1be4cdd458a67ba5f95e5b8f9242b2
-file  README.md: page=200(228943B) must=True
-file  docs/commission-rules-handbook.md: page=200(356123B) must=True
-file  docs/commission-rules-handbook.pdf: page=200(390213B) must=None
-file  commission/calculator.py: page=200(304385B) must=None
-file  docs/checks/samples-steps.log: page=200(216744B) must=True
-file  docs/checks/ac-states.log: page=200(182881B) must=True
+head  repo page currentOid sha=7e50a263ae845c7a54c1def023c76ac0f9ad9b83
+file  README.md: page=200(229227B) must=True
+file  docs/commission-rules-handbook.md: page=200(359513B) must=True
+file  docs/commission-rules-handbook.pdf: page=200(167534B) must=None
+file  commission/calculator.py: page=200(316179B) must=None
+file  docs/checks/samples-steps.log: page=200(217363B) must=True
+file  docs/checks/ac-states.log: page=200(184094B) must=True
 page_ok=True files_ok=6/6 must_files=4 head_len=40 private=False
 RESULT=PASS
-
-[exit code: 0]
